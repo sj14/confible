@@ -1,5 +1,7 @@
 # This is an example goreleaser.yaml file with some sane defaults.
 # Make sure to check the documentation at http://goreleaser.com
+version: 2
+
 project_name: confible
 
 before:
@@ -14,15 +16,15 @@ builds:
       - darwin
       - windows
 archives:
-  - format: binary
+  - formats: [binary]
 checksum:
   name_template: "checksums.txt"
 snapshot:
-  name_template: "{{ .Tag }}-next-{{.Commit}}"
+  version_template: "{{ .Tag }}-next-{{.Commit}}"
 brews:
   - name: confible
     skip_upload: auto
-    tap:
+    repository:
       owner: sj14
       name: homebrew-tap
     description: Confible is a simple configuration tool for your local machine.
