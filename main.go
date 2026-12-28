@@ -6,13 +6,13 @@ import (
 	"log"
 	"os"
 	"runtime"
+	"slices"
 
 	"github.com/pelletier/go-toml/v2"
 	"github.com/sj14/confible/internal/cache"
 	"github.com/sj14/confible/internal/command"
 	"github.com/sj14/confible/internal/confible"
 	"github.com/sj14/confible/internal/config"
-	"golang.org/x/exp/slices"
 )
 
 var (

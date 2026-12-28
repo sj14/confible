@@ -7,12 +7,12 @@ import (
 	"log"
 	"os"
 	"runtime"
+	"slices"
 	"strings"
 
 	"github.com/sj14/confible/internal/cache"
 	"github.com/sj14/confible/internal/command"
 	"github.com/sj14/confible/internal/confible"
-	"golang.org/x/exp/slices"
 )
 
 func Parse(id string, variables []confible.Variable, useCached bool, cacheFilepath string) (map[string]string, error) {

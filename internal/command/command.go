@@ -8,10 +8,10 @@ import (
 	"os/exec"
 	"reflect"
 	"runtime"
+	"slices"
 
 	"github.com/sj14/confible/internal/cache"
 	"github.com/sj14/confible/internal/confible"
-	"golang.org/x/exp/slices"
 )
 
 func Extract(cmds []confible.Command, runAfterCfgs bool) []confible.Command {

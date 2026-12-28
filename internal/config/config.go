@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -17,7 +18,6 @@ import (
 	"github.com/sj14/confible/internal/confible"
 	"github.com/sj14/confible/internal/utils"
 	"github.com/sj14/confible/internal/variable"
-	"golang.org/x/exp/slices"
 )
 
 const (
