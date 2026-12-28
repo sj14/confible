@@ -31,7 +31,7 @@ jobs:
           go fmt ./...
           git diff --exit-code
       - name: staticcheck
-        uses: dominikh/staticcheck-action@v1.3.0
+        uses: dominikh/staticcheck-action@v1.4.1
         with:
           install-go: false
       - name: Test
