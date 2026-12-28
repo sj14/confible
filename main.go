@@ -113,7 +113,7 @@ func processConfibleFiles(configPaths []string, execCmds, applyCfgs, cachedCmds,
 
 		// commands which should run before the configs were written
 		if execCmds && cfgmode == config.ModeAppend {
-			if err := command.Exec(cfg.Settings.ID, command.Extract(cfg.Commands, false), cachedCmds, cacheFilepath); err != nil {
+			if err := command.Exec(cfg.Settings.ID, cfg.Commands, false, cachedCmds, cacheFilepath); err != nil {
 				return err
 			}
 		}
@@ -126,7 +126,7 @@ func processConfibleFiles(configPaths []string, execCmds, applyCfgs, cachedCmds,
 
 		// commands which should run after the configs were written
 		if execCmds && cfgmode == config.ModeAppend {
-			if err := command.Exec(cfg.Settings.ID, command.Extract(cfg.Commands, true), cachedCmds, cacheFilepath); err != nil {
+			if err := command.Exec(cfg.Settings.ID, cfg.Commands, true, cachedCmds, cacheFilepath); err != nil {
 				return err
 			}
 		}

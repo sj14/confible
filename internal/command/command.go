@@ -31,20 +31,21 @@ func Extract(cmds []confible.Command, runAfterCfgs bool) []confible.Command {
 	return result
 }
 
-func Exec(id string, commands []confible.Command, useCache bool, cacheFilepath string) (err error) {
-	if len(commands) == 0 {
-		return nil
-	}
-
+// Exec runs and caches the commands for one side of the config write.
+func Exec(id string, allCommands []confible.Command, runAfterCfgs, useCache bool, cacheFilepath string) (err error) {
+	commands := Extract(allCommands, runAfterCfgs)
 	var cacheInstance *cache.Cache
+	var cachedCommands []confible.Command
 	if useCache {
 		cacheInstance, err = cache.New(cacheFilepath)
 		if err != nil {
 			log.Fatalln(err)
 		}
-		cachedCommands := cacheInstance.LoadCommands(id)
-		if reflect.DeepEqual(cachedCommands, commands) {
-			log.Printf("[%v] commands are cached", id)
+		cachedCommands = cacheInstance.LoadCommands(id)
+		if reflect.DeepEqual(Extract(cachedCommands, runAfterCfgs), commands) {
+			if len(commands) > 0 {
+				log.Printf("[%v] commands are cached", id)
+			}
 			return nil
 		}
 	}
@@ -66,7 +67,9 @@ func Exec(id string, commands []confible.Command, useCache bool, cacheFilepath s
 		}
 	}
 	if useCache {
-		cacheInstance.UpsertCommands(id, commands)
+		// Replace only this phase, even when its last command was removed.
+		other := Extract(cachedCommands, !runAfterCfgs)
+		cacheInstance.UpsertCommands(id, append(other, commands...))
 		if err := cacheInstance.Store(cacheFilepath); err != nil {
 			return err
 		}

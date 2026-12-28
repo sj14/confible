@@ -76,7 +76,7 @@ func TestExec(t *testing.T) {
 					tt.teardown()
 				}
 			}()
-			if err := Exec(tt.args.id, tt.args.commands, tt.args.useCache, tt.args.cachePath); (err != nil) != tt.wantErr {
+			if err := Exec(tt.args.id, tt.args.commands, false, tt.args.useCache, tt.args.cachePath); (err != nil) != tt.wantErr {
 				t.Errorf("Exec() error = %v, wantErr %v", err, tt.wantErr)
 			}
 		})
