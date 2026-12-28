@@ -168,6 +168,7 @@ os = ["darwin", "linux"]
 # Same as settings.arch but on the command level.
 arch = ["amd64", "arm64"]
 # Run the commands before writing the configs. Default: "false" (optional).
+# Commands before and after the config write are cached separately.
 # Set to "true" to run the commands after the configs were written. 
 after_configs = false 
 exec = [
